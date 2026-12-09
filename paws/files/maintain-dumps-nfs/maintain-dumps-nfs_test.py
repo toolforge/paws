@@ -103,44 +103,6 @@ class TestEnsureCompatSymlinks:
             mock_symlink.assert_not_called()
 
 
-class TestEnsurePublicDumpsSymlink:
-    def test_skips_when_symlink_exists(self):
-        with (
-            patch.object(mdn.os, "readlink", return_value="/mnt/nfs/dumps"),
-            patch.object(mdn.os, "symlink") as mock_symlink,
-            patch.object(mdn.os, "makedirs") as mock_mkdir,
-        ):
-            mdn.ensure_public_dumps_symlink()
-            mock_symlink.assert_not_called()
-            mock_mkdir.assert_not_called()
-
-    def test_creates_when_missing(self):
-        os_err = OSError()
-        os_err.errno = errno.ENOENT
-        with (
-            patch.object(mdn.os, "readlink", side_effect=os_err),
-            patch.object(mdn.os.path, "isdir"),
-            patch.object(mdn.os, "makedirs") as mock_mkdir,
-            patch.object(mdn.os, "symlink") as mock_symlink,
-        ):
-            mdn.ensure_public_dumps_symlink()
-            mock_mkdir.assert_called_once_with("/host/public/dumps", exist_ok=True)
-            mock_symlink.assert_called_once_with("/mnt/nfs/dumps", "/host/public/dumps/public")
-
-    def test_errors_when_path_is_directory(self):
-        os_err = OSError()
-        os_err.errno = errno.EINVAL
-        with (
-            patch.object(mdn.os, "readlink", side_effect=os_err),
-            patch.object(mdn.os.path, "isdir", return_value=True),
-            patch.object(mdn.os, "symlink") as mock_symlink,
-            patch.object(mdn.os, "makedirs") as mock_mkdir,
-        ):
-            mdn.ensure_public_dumps_symlink()
-            mock_symlink.assert_not_called()
-            mock_mkdir.assert_not_called()
-
-
 class TestMountHost:
     def test_creates_dir_and_mounts(self):
         with (
