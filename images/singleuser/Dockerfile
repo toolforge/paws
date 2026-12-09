@@ -258,6 +258,10 @@ COPY --chown=tools.paws:tools.paws user-fixes.py /srv/paws/
 COPY install-extensions /usr/local/bin/
 RUN /usr/local/bin/install-extensions
 
+# Upgrades are managed centrally; disable upstream announcements (T442717).
+RUN jupyter labextension disable --level=sys_prefix \
+    "@jupyterlab/apputils-extension:announcements"
+
 COPY banner /etc/bash.bashrc
 
 # use custom css to hide clusters tab
