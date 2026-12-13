@@ -105,7 +105,9 @@ handlers = {
 
 @Request.application
 def application(request):
-    file_path = request.path.lstrip(URL_PREFIX)
+    if not request.path.startswith(URL_PREFIX):
+        return Response("Not found", status=404)
+    file_path = request.path[len(URL_PREFIX) :]
     format = request.args.get("format", None)
     try:
         if format == "raw":
