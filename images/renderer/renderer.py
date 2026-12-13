@@ -1,10 +1,10 @@
-from werkzeug.wrappers import Request, Response
-from nbconvert.exporters import HTMLExporter
-
 import os
 import stat
-import markdown
+
 import docutils.core
+import markdown
+from nbconvert.exporters import HTMLExporter
+from werkzeug.wrappers import Request, Response
 
 BASE_PATH = os.environ["BASE_PATH"]
 URL_PREFIX = os.environ["URL_PREFIX"]

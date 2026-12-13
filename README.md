@@ -97,6 +97,16 @@ Where <testname> is any of the directories in tests. For example:
 `docker build -f tests/tox/Dockerfile -t test:01 . ; docker run test:01`
 Would run tox.
 
+Python linting, import sorting, and formatting use Ruff. With tox installed, run
+`tox -e ruff` to check the same Python files as CI. The default tox run also
+runs yamllint.
+
+To format Python files, install the Ruff version specified in `tox.ini` and
+run `ruff format images build.py`. To check without changing files, run
+`ruff check images build.py` and `ruff format --check images build.py`.
+To sort imports automatically, run `ruff check --select I --fix images build.py`.
+Formatting uses 80 columns; linting allows lines up to 100 columns.
+
 ### To know more about PAWS have a look at:
 https://wikitech.wikimedia.org/wiki/PAWS
 
