@@ -4,7 +4,7 @@
   gather_facts: false
   hosts: localhost
   vars:
-    istio_chart_repo: https://istio-release.storage.googleapis.com/charts
+    istio_chart_repo: https://blob.istio.io/istio-release/charts
     istio_version: 1.27.1
     gateway_api_crds_url: https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.3.0/standard-install.yaml
     istio_gateway_values:

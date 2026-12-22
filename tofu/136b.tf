@@ -1,17 +1,17 @@
-resource "openstack_containerinfra_cluster_v1" "k8s_136a" {
-  name                = "paws${var.name[var.datacenter]}-136a"
-  cluster_template_id = resource.openstack_containerinfra_clustertemplate_v1.template_136a.id
+resource "openstack_containerinfra_cluster_v1" "k8s_136b" {
+  name                = "paws${var.name[var.datacenter]}-136b"
+  cluster_template_id = resource.openstack_containerinfra_clustertemplate_v1.template_136b.id
   master_count        = 1
   node_count          = var.workers[var.datacenter]
 }
 
 resource "local_file" "kube_config" {
-  content  = resource.openstack_containerinfra_cluster_v1.k8s_136a.kubeconfig.raw_config
+  content  = resource.openstack_containerinfra_cluster_v1.k8s_136b.kubeconfig.raw_config
   filename = "kube.config"
 }
 
-resource "openstack_containerinfra_clustertemplate_v1" "template_136a" {
-  name                  = "paws${var.name[var.datacenter]}-136a"
+resource "openstack_containerinfra_clustertemplate_v1" "template_136b" {
+  name                  = "paws${var.name[var.datacenter]}-136b"
   coe                   = "kubernetes"
   dns_nameserver        = "8.8.8.8"
   docker_storage_driver = "overlay2"
@@ -20,7 +20,7 @@ resource "openstack_containerinfra_clustertemplate_v1" "template_136a" {
   fixed_subnet          = var.fixed_subnet[var.datacenter]
   fixed_network         = var.fixed_network[var.datacenter]
   flavor                = var.worker_flavor[var.datacenter]
-  image                 = "ubuntu-22.04-v1.36.5-for-magnum"
+  image                 = "0e56f17c-bb82-4b63-a4b6-ed25455871ce"
   keypair_id            = var.keypair_id[var.datacenter]
   master_lb_enabled     = "true"
   master_flavor         = var.control_flavor[var.datacenter]
