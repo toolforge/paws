@@ -20,7 +20,7 @@ resource "openstack_containerinfra_clustertemplate_v1" "template_136b" {
   fixed_subnet          = var.fixed_subnet[var.datacenter]
   fixed_network         = var.fixed_network[var.datacenter]
   flavor                = var.worker_flavor[var.datacenter]
-  image                 = "ubuntu-22.04-v1.36.5-for-magnum"
+  image                 = "0e56f17c-bb82-4b63-a4b6-ed25455871ce"
   keypair_id            = var.keypair_id[var.datacenter]
   master_lb_enabled     = "true"
   master_flavor         = var.control_flavor[var.datacenter]
