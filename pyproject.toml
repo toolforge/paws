@@ -1,3 +1,16 @@
-[tool.black]
+[tool.ruff]
 line-length = 80
-target_version = ['py37']
+target-version = "py37"
+# Keep the existing checks limited to Python source files.
+include = ["*.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]
+# Match import sorting in components-api, jobs-api, and jobs-cli.
+extend-select = ["I"]
+# The former Flake8 ignores are unimplemented or preview-only Ruff rules.
+# Keep preview rules disabled to preserve those exclusions.
+
+[tool.ruff.lint.pycodestyle]
+# Preserve the lint limit separately from the formatter's line length.
+max-line-length = 100
